@@ -31,8 +31,8 @@
         "locator": "§4, Problem 4.2, printed and PDF p. 9.",
         "path": "README.md",
         "prior_credit": "R. Nikandish posed the question and reported small-dimensional values in Table 2. The cited TrureTuring Lean theorem gives the exact formula for every positive dimension.",
-        "revision": "5eb6f5b0737f11635ccdfc76bc1b969edfb68a65",
-        "sha256": "16ebe4d7e1eaa867a17b498177a093249c2a78e57c54c01ac8237ea2f8a2861c"
+        "revision": "994be3cb2178c7eac70717acf8054503f174102b",
+        "sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a"
       },
       "state": "preparing",
       "target_digest": "9e0739e665ef6fa4c532dd27dd608574f064b95af0830089abe3690f7c8d525f"
