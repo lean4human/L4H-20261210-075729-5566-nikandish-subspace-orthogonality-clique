@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and is the first row of the source table. Dimension zero is outside the question as stated in the manuscript.",
+      "clause": "positive-dimension",
+      "conclusion": "The dimension implication supplies the domain in which the exact clique number equality must hold.",
+      "definitions": "The ambient space consists of one coordinate in the field with two elements for every index in the chosen dimension.",
+      "dependencies": "The quantifier and inequality are expressed using Mathlib natural numbers. The ambient coordinate type is carried by the vertex definition.",
+      "hypotheses": "The lower bound of one is the only outer hypothesis. The dimension otherwise ranges freely across the positive integers.",
+      "nonvacuity": "Dimension one satisfies the hypothesis and its only nonzero subspace is the whole one-dimensional space.",
+      "quantifiers": "The target quantifies over every natural dimension at least one. This is equivalent to quantifying over all positive integers in the manuscript.",
+      "scope_and_credit": "The original question asks for general dimension and shows positive dimensions starting at one. The all-dimensional formula is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole coordinate space is included in each positive dimension. In dimension one the whole space is the unique vertex.",
+      "clause": "vertices",
+      "conclusion": "The subtype realizes the full vertex set of the starred graph defined by deleting the zero vertex from the subspace graph.",
+      "definitions": "Functions on a finite index set with values in the field of two elements are the standard binary coordinate space. The bottom submodule is the zero subspace.",
+      "dependencies": "The definition uses Mathlib submodules over the integers modulo two and a subtype for the zero-subspace exclusion.",
+      "hypotheses": "A vertex is required to be nonzero. The paper places no dimension or isotropy restriction on a vertex.",
+      "nonvacuity": "Any coordinate basis line is a nonzero subspace when the ambient dimension is positive, so the vertex set has a member.",
+      "quantifiers": "The vertex type ranges over all linear subspaces in each permitted dimension whose underlying submodule differs from the bottom submodule.",
+      "scope_and_credit": "Nikandish defines this graph in Definition Two point Three. The later Lean proof uses the same unrestricted vertex type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-orthogonal subspace has no loop. A pair containing a zero vector passes that vector-pair test automatically.",
+      "clause": "simple-graph-adjacency",
+      "conclusion": "An edge holds exactly when both vertices differ and all cross dot products vanish. Symmetry and looplessness make this a simple graph.",
+      "definitions": "The Lean dot product is the sum of coordinate products in the field with two elements, as required by the standard bilinear form in the paper.",
+      "dependencies": "Mathlib supplies dot product commutativity and the simple graph structure. The fixed upstream pairing unfolds to the same dot product.",
+      "hypotheses": "The edge test requires distinct vertices and both vector memberships. Each vector may itself be zero.",
+      "nonvacuity": "In dimension two the lines on the two different standard coordinate axes give distinct vertices whose cross dot products vanish.",
+      "quantifiers": "For each pair of vertices, the edge test quantifies independently over every vector in the first submodule and every vector in the second.",
+      "scope_and_credit": "The form is from Section Two and the pairwise criterion is from Definition Two point Three and the explanation after Theorem Two point Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero has count zero. The formula uses this value when the original ambient dimension is one.",
+      "clause": "nonzero-subspace-count",
+      "conclusion": "The result counts the finite nonzero subspace lattice, with all positive subspace dimensions represented as in the paper.",
+      "definitions": "Natural cardinality counts the finite subtype comprising all nonzero submodules of the binary coordinate space in the indicated dimension.",
+      "dependencies": "The function takes the natural cardinality of the earlier vertex subtype. Section Four gives the corresponding sum over positive subspace dimensions.",
+      "hypotheses": "The only restriction on a counted subspace is exclusion of the zero subspace. The complete space is counted whenever its dimension is positive.",
+      "nonvacuity": "Every positive dimension has a nonzero coordinate line, and the zero-dimensional case still defines a finite cardinality.",
+      "quantifiers": "The auxiliary function assigns a cardinality to each natural dimension, including dimension zero where needed by the formula.",
+      "scope_and_credit": "Nikandish describes this counting invariant in Section Four. The fixed Trureturing result uses it in the exact formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half dimension is zero in dimension one. The correction term is zero in even dimensions and one in odd dimensions, consistent with the two larger examples in Table Two.",
+      "clause": "exact-clique-number",
+      "conclusion": "Equality pins down the clique number, which is the largest attained size of a clique in this finite graph.",
+      "definitions": "The two arguments of the maximum are the ambient dimension and the nonzero subspace count in half that dimension rounded down plus its parity remainder.",
+      "dependencies": "The target uses Mathlib clique number, natural division, remainder and maximum. The cited fixed declaration supplies the proof of this same equality.",
+      "hypotheses": "The graph uses all nonzero linear subspaces with the standard coordinate dot product. Positive dimension is the sole outer hypothesis.",
+      "nonvacuity": "Positive dimensions have coordinate lines and finite vertex sets, so the clique number is a concrete maximum of attained clique sizes.",
+      "quantifiers": "One equality is asserted for every positive dimension. There is no restriction to the tabulated dimensions or to either parity.",
+      "scope_and_credit": "Problem Four point Two requests an exact clique number. Nikandish posed it and reported examples, and Trureturing proves the general equality. Problems Four point Three and Four point Four concern chromatic numbers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ed7f9997a546b301f7e8009e74f56f17c9d9cf25f3be02fae567ab6278a6bfb",
+  "repository": "lean4human/L4H-20261210-075729-5566-nikandish-subspace-orthogonality-clique",
+  "reviewer_operation": "site-review-QLW_6Pcg4J9cC1vwcWQdHXLoQbThzPWTKP-XLdawp-E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two supplies the binary coordinate space and its standard form, the deletion of the zero subspace, and the cross-vector criterion for adjacency. Section Four defines the count of nonzero subspaces and asks for the exact clique number in general dimension. The anchored equality states the exact value in every positive dimension. The paper supplies small cases and asks the general question, and the fixed Trureturing declaration proves the displayed formula. The two subsequent problems on page nine are independent chromatic questions with their own source coordinates.",
+  "source_digest": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a",
+  "target_id": "proposition"
+}

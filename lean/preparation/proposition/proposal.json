@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension $n$ is a positive integer.",
+      "id": "positive-dimension",
+      "lean_fragment": "    exact h.2 u hu w hw⟩\n  loopless := ⟨fun U h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and let $O_n^*$ be the simple graph whose vertices are all nonzero linear subspaces of $\\mathbb{F}_2^n$.",
+      "id": "vertices",
+      "lean_fragment": "abbrev NikandishProblem42.Vertex (n : ℕ) :=\n  {U : Submodule (ZMod 2) (Fin n → ZMod 2) // U ≠ ⊥}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $U$ and $W$ are adjacent exactly when $\\sum_{i=1}^n u_iw_i=0$ in $\\mathbb{F}_2$ for every $u\\in U$ and $w\\in W$.",
+      "id": "simple-graph-adjacency",
+      "lean_fragment": "def NikandishProblem42.orthogonalityGraph (n : ℕ) :\n    SimpleGraph (NikandishProblem42.Vertex n) where\n  Adj U W := U ≠ W ∧ ∀ u ∈ U.1, ∀ w ∈ W.1, dotProduct u w = 0\n  symm := ⟨by\n    intro U W h\n    refine ⟨h.1.symm, fun w hw u hu => ?_⟩\n    rw [dotProduct_comm]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N(r)$ be the number of nonzero linear subspaces of $\\mathbb{F}_2^r$.",
+      "id": "nonzero-subspace-count",
+      "lean_fragment": "noncomputable def NikandishProblem42.nonzeroSubspaceCount (r : ℕ) : ℕ :=\n  Nat.card (NikandishProblem42.Vertex r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the clique number $\\omega(O_n^*)$ for general $n$. Let $N(r)$ be the number of nonzero linear subspaces of $\\mathbb{F}_2^r$. Prove the exact formula\n$$\\omega(O_n^*)=\\max\\bigl\\{n,\\ N(\\lfloor n/2\\rfloor)+(n\\bmod 2)\\bigr\\}.$$",
+      "id": "exact-clique-number",
+      "lean_fragment": "    exact h.2 u hu w hw⟩\n  loopless := ⟨fun U h => h.1 rfl⟩\n\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-994be3cb2178c7eac70717acf8054503f174102b",
+  "reading": {
+    "en": {
+      "contribution": "Count the nonzero subspaces in half the ambient dimension rounded down. Increase that count by one when the ambient dimension is odd. The clique number is the larger of the ambient dimension and the adjusted count.",
+      "credit": "R. Nikandish posed Problem Four point Two and reported small dimensional values in the September 2026 preprint. The cited Trureturing theorem proves the exact formula in every positive dimension.",
+      "motivation": "The annihilating ideal graphs of finite local rings in Nikandish’s paper lead to a graph on binary linear subspaces. Computations in small dimensions motivate finding the exact clique number in every positive dimension.",
+      "statement": "Let $n\\ge 1$ be an integer and let $O_n^*$ be the simple graph whose vertices are all nonzero linear subspaces of $\\mathbb{F}_2^n$. Distinct vertices $U$ and $W$ are adjacent exactly when $\\sum_{i=1}^n u_iw_i=0$ in $\\mathbb{F}_2$ for every $u\\in U$ and $w\\in W$.\n\nDetermine the clique number $\\omega(O_n^*)$ for general $n$. Let $N(r)$ be the number of nonzero linear subspaces of $\\mathbb{F}_2^r$. Prove the exact formula\n$$\\omega(O_n^*)=\\max\\bigl\\{n,\\ N(\\lfloor n/2\\rfloor)+(n\\bmod 2)\\bigr\\}.$$",
+      "title": "Nikandish’s Problem 4.2 on the clique number of binary subspace orthogonality graphs"
+    },
+    "zh": {
+      "contribution": "将环境空间的维数减半并向下取整，计算所得维数的全部非零子空间数。原维数为奇数时将计数加一。团数等于原维数与调整后计数中的较大值。",
+      "credit": "R. Nikandish 在二〇二六年九月的预印本中提出问题四点二，并给出若干小维数的计算结果。所引 Trureturing 定理证明了每个正整数维数下的精确公式。",
+      "motivation": "Nikandish 从有限局部环的零化理想图得到二元线性子空间正交图。论文计算了若干小维数的情形，并询问任意正整数维数下的团数精确值。",
+      "statement": "设 $n\\ge 1$ 为整数。令 $O_n^*$ 为以 $\\mathbb{F}_2^n$ 的所有非零线性子空间为顶点的简单图。两个不同顶点 $U$ 和 $W$ 相邻，当且仅当对任意 $u\\in U$ 和 $w\\in W$，在 $\\mathbb{F}_2$ 中有 $\\sum_{i=1}^n u_iw_i=0$。\n\n求一般 $n$ 的团数 $\\omega(O_n^*)$。设 $N(r)$ 为 $\\mathbb{F}_2^r$ 的非零线性子空间数，证明公式\n$$\\omega(O_n^*)=\\max\\bigl\\{n,\\ N(\\lfloor n/2\\rfloor)+(n\\bmod 2)\\bigr\\}.$$",
+      "title": "二元子空间正交图的团数（Nikandish 问题 4.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-075729-5566-nikandish-subspace-orthogonality-clique",
+  "review_scope": {
+    "boundary_cases": "The ambient dimension starts at one, where the graph has one vertex and the auxiliary count in dimension zero is zero. Even and odd ambient dimensions use the two respective remainder values.",
+    "correspondence": {
+      "conclusion": "The formula determines the exact clique number as the larger of the ambient dimension and the subspace count in half that dimension rounded down, increased by one in odd dimension.",
+      "correspondence": "Lean models positive integers by natural numbers at least one, uses the submodule subtype and coordinate dot product for the graph, and states the exact finite clique number equality.",
+      "definitions": "The vertices are the nonzero binary linear subspaces. Distinct vertices are joined exactly when the standard coordinate dot product vanishes on every pair of vectors across the two subspaces.",
+      "hypotheses": "Every positive integer ambient dimension is allowed, with the field of two elements and the fixed standard coordinate form.",
+      "reviewer": "site-review-QLW_6Pcg4J9cC1vwcWQdHXLoQbThzPWTKP-XLdawp-E",
+      "scope": "The target answers Problem Four point Two in every positive dimension. The distinct requests about chromatic numbers in Problems Four point Three and Four point Four have their own source positions.",
+      "source_statement": "Nikandish’s Section Four Problem Four point Two asks for the exact clique number of the starred subspace orthogonality graph in general dimension."
+    },
+    "dependencies": "The target imports Mathlib for submodules, the coordinate dot product, simple graphs, finite cardinality and clique number. The separately pinned Trureturing declaration supplies a proof.",
+    "domains": "The ambient and counting spaces are finite coordinate spaces over the field with two elements. Graph vertices are nonzero subspaces, and the natural counting dimension can be zero.",
+    "nonvacuity": "The positive dimension hypothesis is attained, and a standard coordinate line supplies a vertex in every allowed dimension. Finiteness makes the maximum clique size attained.",
+    "preparer": "site-publication-994be3cb2178c7eac70717acf8054503f174102b",
+    "reviewer": "site-review-QLW_6Pcg4J9cC1vwcWQdHXLoQbThzPWTKP-XLdawp-E",
+    "source_sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a",
+    "target_digest": "9e0739e665ef6fa4c532dd27dd608574f064b95af0830089abe3690f7c8d525f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. Nikandish"
+    ],
+    "locator": "§4, Problem 4.2, printed and PDF p. 9.",
+    "path": "README.md",
+    "prior_credit": "R. Nikandish posed the question and reported small-dimensional values in Table 2. The cited TrureTuring Lean theorem gives the exact formula for every positive dimension.",
+    "revision": "994be3cb2178c7eac70717acf8054503f174102b",
+    "sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a"
+  },
+  "source_digest": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a",
+  "sources": {
+    "README.md": {
+      "sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\nabbrev NikandishProblem42.Vertex (n : ℕ) :=\n  {U : Submodule (ZMod 2) (Fin n → ZMod 2) // U ≠ ⊥}\n\nnoncomputable def NikandishProblem42.nonzeroSubspaceCount (r : ℕ) : ℕ :=\n  Nat.card (NikandishProblem42.Vertex r)\n\ndef NikandishProblem42.orthogonalityGraph (n : ℕ) :\n    SimpleGraph (NikandishProblem42.Vertex n) where\n  Adj U W := U ≠ W ∧ ∀ u ∈ U.1, ∀ w ∈ W.1, dotProduct u w = 0\n  symm := ⟨by\n    intro U W h\n    refine ⟨h.1.symm, fun w hw u hu => ?_⟩\n    rw [dotProduct_comm]\n    exact h.2 u hu w hw⟩\n  loopless := ⟨fun U h => h.1 rfl⟩\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (NikandishProblem42.orthogonalityGraph n).cliqueNum =\n      max n (NikandishProblem42.nonzeroSubspaceCount (n / 2) + n % 2)\n",
+    "state": "preparing",
+    "target_digest": "9e0739e665ef6fa4c532dd27dd608574f064b95af0830089abe3690f7c8d525f"
+  },
+  "target_id": "proposition"
+}
