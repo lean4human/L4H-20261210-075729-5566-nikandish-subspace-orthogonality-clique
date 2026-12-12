@@ -24,6 +24,30 @@
           "value": "该公式用环境空间的维数及其一半向下取整所得维数的子空间数，算出两两正交的非零子空间族的最大规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The ambient dimension starts at one, where the graph has one vertex and the auxiliary count in dimension zero is zero. Even and odd ambient dimensions use the two respective remainder values.",
+        "correspondence": {
+          "conclusion": "The formula determines the exact clique number as the larger of the ambient dimension and the subspace count in half that dimension rounded down, increased by one in odd dimension.",
+          "correspondence": "Lean models positive integers by natural numbers at least one, uses the submodule subtype and coordinate dot product for the graph, and states the exact finite clique number equality.",
+          "definitions": "The vertices are the nonzero binary linear subspaces. Distinct vertices are joined exactly when the standard coordinate dot product vanishes on every pair of vectors across the two subspaces.",
+          "hypotheses": "Every positive integer ambient dimension is allowed, with the field of two elements and the fixed standard coordinate form.",
+          "reviewer": "site-review-QLW_6Pcg4J9cC1vwcWQdHXLoQbThzPWTKP-XLdawp-E",
+          "scope": "The target answers Problem Four point Two in every positive dimension. The distinct requests about chromatic numbers in Problems Four point Three and Four point Four have their own source positions.",
+          "source_statement": "Nikandish’s Section Four Problem Four point Two asks for the exact clique number of the starred subspace orthogonality graph in general dimension."
+        },
+        "dependencies": "The target imports Mathlib for submodules, the coordinate dot product, simple graphs, finite cardinality and clique number. The separately pinned Trureturing declaration supplies a proof.",
+        "domains": "The ambient and counting spaces are finite coordinate spaces over the field with two elements. Graph vertices are nonzero subspaces, and the natural counting dimension can be zero.",
+        "evidence": {
+          "audit_sha256": "8ff46e6e7e33ddeaf1bdf0f3aff7dcd918ffbff8f4917ebb59213bb9b52e29fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ed7f9997a546b301f7e8009e74f56f17c9d9cf25f3be02fae567ab6278a6bfb"
+        },
+        "nonvacuity": "The positive dimension hypothesis is attained, and a standard coordinate line supplies a vertex in every allowed dimension. Finiteness makes the maximum clique size attained.",
+        "preparer": "site-publication-994be3cb2178c7eac70717acf8054503f174102b",
+        "reviewer": "site-review-QLW_6Pcg4J9cC1vwcWQdHXLoQbThzPWTKP-XLdawp-E",
+        "source_sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a",
+        "target_digest": "9e0739e665ef6fa4c532dd27dd608574f064b95af0830089abe3690f7c8d525f"
+      },
       "source": {
         "authors": [
           "R. Nikandish"
@@ -34,7 +58,7 @@
         "revision": "994be3cb2178c7eac70717acf8054503f174102b",
         "sha256": "711394f77684ee84fc6904558df44e6cf2759d70cfb8adc2e7314b3533ed4c1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e0739e665ef6fa4c532dd27dd608574f064b95af0830089abe3690f7c8d525f"
     }
   }
